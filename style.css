@@ -446,7 +446,7 @@ a {
         padding: 12px 4px;
     }
 
-    /* !important overrides the inline position set by jQuery UI draggable */
+    /* !important overrides the inline position set by dragging (js/drag_window.js) */
     .content {
         position: relative !important;
         top: 0 !important;
