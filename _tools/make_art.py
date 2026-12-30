@@ -1,6 +1,6 @@
 """Draws every picture in img/game from scratch (nothing is taken from a game).
 
-Usage: pip install numpy pillow && python3 _tools/make_art.py [orc] [zerg]
+Usage: pip install numpy pillow && python3 _tools/make_art.py [tusk] [hive]
 Buildings, trees and creatures are small 3D shapes, ray marched at sprite size.
 """
 import os
@@ -307,7 +307,7 @@ def mine():
                   72, 62, 16, 10, (2.0, 1.6), 9)
 
 
-# ---- zerg ---------------------------------------------------------------------
+# ---- hive ---------------------------------------------------------------------
 
 def blend(k, *shapes):
     """Joins shapes softly, like tissue."""
@@ -435,14 +435,14 @@ def hide(size=96):
 
 # ---- map -----------------------------------------------------------------------
 
-ORC_LAND = {
+TUSK_LAND = {
     "ground": [[66, 62, 26], [76, 72, 30], [86, 80, 34], [98, 90, 42]],
     "earth": [[86, 50, 32], [100, 60, 38], [114, 70, 44], [130, 84, 54]],
     "sea": [[16, 42, 44], [20, 50, 50], [26, 60, 56], [58, 98, 78]], "foam": [136, 156, 116],
     "trees": lambda: [tree(i) for i in (0, 1, 2, 5, 6, 3, 4)],
     "creatures": lambda: (mine(), boar(0), boar(1), worker()),
 }
-ZERG_LAND = {
+HIVE_LAND = {
     "ground": [[58, 48, 50], [68, 56, 56], [78, 64, 62], [92, 76, 72]],
     "earth": [[44, 34, 38], [52, 40, 44], [60, 48, 50], [70, 56, 56]],
     "sea": None, "foam": [255, 214, 96],
@@ -494,7 +494,7 @@ def world(land, w=960, h=600):
     bare = (road + (fine - 0.5) * 14 < 0) | (big * 0.6 + mid * 0.4 > 0.64)
     img = np.where(bare[..., None], earth[etone], img)
 
-    if land is ZERG_LAND:
+    if land is HIVE_LAND:
         img = creep(img, h, w)
 
     # Sea along the bottom
@@ -562,13 +562,13 @@ def draw(folder, houses, land, frame, ornament, teeth):
     save(m, folder, "map")
     save(m.resize((192, 120), Image.Resampling.BOX), folder, "minimap", 64)
     save(frame, folder, "stone", 32)
-    save(ornament, folder, "tusk")
+    save(ornament, folder, "horn")
     save(teeth, folder, "spikes")
 
 
 if __name__ == "__main__":
-    wanted = sys.argv[1:] or ["orc", "zerg"]
-    if "orc" in wanted:
-        draw("orc", buildings(), ORC_LAND, stone(), tusk_ornament(), spikes())
-    if "zerg" in wanted:
-        draw("zerg", hives(), ZERG_LAND, hide(), claw_ornament(), spikes((232, 190, 176), (166, 104, 116), (52, 22, 40)))
+    wanted = sys.argv[1:] or ["tusk", "hive"]
+    if "tusk" in wanted:
+        draw("tusk", buildings(), TUSK_LAND, stone(), tusk_ornament(), spikes())
+    if "hive" in wanted:
+        draw("hive", hives(), HIVE_LAND, hide(), claw_ornament(), spikes((232, 190, 176), (166, 104, 116), (52, 22, 40)))

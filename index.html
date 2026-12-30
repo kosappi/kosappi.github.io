@@ -13,7 +13,7 @@
   <script>
     // Applies the chosen design before the page is drawn
     try {
-      if (localStorage.getItem("theme") === "zerg") document.documentElement.dataset.theme = "zerg";
+      if (localStorage.getItem("theme") === "hive") document.documentElement.dataset.theme = "hive";
     } catch (e) { /* storage is blocked: keep the default */ }
   </script>
   <script src="js/game.js" defer></script>
@@ -23,8 +23,8 @@
   <header class="topbar frame">
     <h1>Welcome to Kosappi.net</h1>
     <div class="themes" role="group" aria-label="デザインの切り替え" hidden>
-      <button type="button" data-set-theme="orc" aria-pressed="true">Orc</button>
-      <button type="button" data-set-theme="zerg" aria-pressed="false">Zerg</button>
+      <button type="button" data-set-theme="tusk" aria-pressed="true">Tusk</button>
+      <button type="button" data-set-theme="hive" aria-pressed="false">Hive</button>
     </div>
     <a href="lite/index.html">軽量ver.はこちら</a>
   </header>
