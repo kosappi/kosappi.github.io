@@ -62,6 +62,28 @@
 
   select("works");
 
+  // Switches the design and remembers it for the next visit
+  const themes = Array.from(document.querySelectorAll("[data-set-theme]"));
+
+  function showTheme(name) {
+    document.documentElement.dataset.theme = name;
+    themes.forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.dataset.setTheme === name));
+    });
+  }
+
+  themes.forEach(function (button) {
+    button.addEventListener("click", function () {
+      showTheme(button.dataset.setTheme);
+      try {
+        localStorage.setItem("theme", button.dataset.setTheme);
+      } catch (e) { /* storage is blocked: the choice lasts for this visit */ }
+    });
+  });
+
+  showTheme(document.documentElement.dataset.theme || "orc");
+  document.querySelector(".themes").hidden = false;
+
   // Hit Me! takes some health, which then comes back
   const health = document.querySelector(".health i");
   let hp = 100;

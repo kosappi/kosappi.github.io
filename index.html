@@ -8,14 +8,24 @@
   <link rel="shortcut icon" href="img/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Almendra:wght@700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Almendra:wght@700&family=Oxanium:wght@700&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Applies the chosen design before the page is drawn
+    try {
+      if (localStorage.getItem("theme") === "zerg") document.documentElement.dataset.theme = "zerg";
+    } catch (e) { /* storage is blocked: keep the default */ }
+  </script>
   <script src="js/game.js" defer></script>
 </head>
 
 <body>
   <header class="topbar frame">
     <h1>Welcome to Kosappi.net</h1>
+    <div class="themes" role="group" aria-label="デザインの切り替え" hidden>
+      <button type="button" data-set-theme="orc" aria-pressed="true">Orc</button>
+      <button type="button" data-set-theme="zerg" aria-pressed="false">Zerg</button>
+    </div>
     <a href="lite/index.html">軽量ver.はこちら</a>
   </header>
 
@@ -32,9 +42,9 @@
       <div class="commands inset">
         <h2>Favorites</h2>
         <ul>
-          <li><button type="button" class="command" data-open="works" aria-controls="works" aria-expanded="true"><img src="img/game/works.png" alt="">Works</button></li>
-          <li><button type="button" class="command" data-open="education" aria-controls="education" aria-expanded="true"><img src="img/game/education.png" alt="">Education</button></li>
-          <li><button type="button" class="command" data-open="research" aria-controls="research" aria-expanded="true"><img src="img/game/research.png" alt="">Research</button></li>
+          <li><button type="button" class="command" data-open="works" aria-controls="works" aria-expanded="true"><i class="art works"></i>Works</button></li>
+          <li><button type="button" class="command" data-open="education" aria-controls="education" aria-expanded="true"><i class="art education"></i>Education</button></li>
+          <li><button type="button" class="command" data-open="research" aria-controls="research" aria-expanded="true"><i class="art research"></i>Research</button></li>
         </ul>
         <h2>Devices</h2>
         <ul>
@@ -49,9 +59,9 @@
     <main class="map">
       <!-- Shortcuts for the mouse. The same buttons are in the menu for keyboards and screen readers. -->
       <div class="buildings" aria-hidden="true">
-        <button type="button" class="building works" data-open="works" tabindex="-1"><img src="img/game/works.png" alt=""><span>Works</span></button>
-        <button type="button" class="building education" data-open="education" tabindex="-1"><img src="img/game/education.png" alt=""><span>Education</span></button>
-        <button type="button" class="building research" data-open="research" tabindex="-1"><img src="img/game/research.png" alt=""><span>Research</span></button>
+        <button type="button" class="building works" data-open="works" tabindex="-1"><i class="art works"></i><span>Works</span></button>
+        <button type="button" class="building education" data-open="education" tabindex="-1"><i class="art education"></i><span>Education</span></button>
+        <button type="button" class="building research" data-open="research" tabindex="-1"><i class="art research"></i><span>Research</span></button>
       </div>
 
       <div class="panels">

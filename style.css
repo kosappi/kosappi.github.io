@@ -5,13 +5,60 @@
     min-width: 0;
 }
 
+/* Orc: the default design */
 :root {
-    --gold: #ffd84a;
+    --accent: #ffd84a;
     --ink: #f2efe4;
+    --soft: #cbb697;
     --life: #28c828;
     --select: #30ff30;
+    --enemy: #e02818;
     --dark: #18100c;
+    --rule: #3e2a1e;
+    --edge: #a07c50;
     --bevel: inset 2px 2px 0 #b08a5c, inset -2px -2px 0 #24150e, inset 4px 4px 0 #7c5836, inset -4px -4px 0 #38231a;
+    --pressed: inset 2px 2px 0 #24150e, inset -2px -2px 0 #b08a5c;
+    --well: -2px -2px 0 #2a1a12, 2px 2px 0 #94704a;
+    --round: 0px;
+    --title: 'Almendra', 'Times New Roman', serif;
+    --title-size: 30px;
+    --stone: #4c3626 url("img/game/orc/stone.png");
+    --map-color: #16302e;
+    --map: url("img/game/orc/map.png");
+    --minimap: url("img/game/orc/minimap.png");
+    --spikes: url("img/game/orc/spikes.png");
+    --tusk: url("img/game/orc/tusk.png");
+    --works: url("img/game/orc/works.png");
+    --education: url("img/game/orc/education.png");
+    --research: url("img/game/orc/research.png");
+}
+
+/* Zerg */
+:root[data-theme="zerg"] {
+    --accent: #8dff6a;
+    --ink: #f3e9ee;
+    --soft: #d0a9bd;
+    --life: #28d028;
+    --select: #4dff4d;
+    --enemy: #ff9a2e;
+    --dark: #140a12;
+    --rule: #40233a;
+    --edge: #a4607f;
+    --bevel: inset 2px 2px 0 #b8708f, inset -2px -2px 0 #1e0c18, inset 5px 5px 0 #7c4460, inset -5px -5px 0 #36182b;
+    --pressed: inset 2px 2px 0 #1e0c18, inset -2px -2px 0 #b8708f;
+    --well: -2px -2px 0 #26101e, 2px 2px 0 #945672;
+    --round: 14px;
+    --title: 'Oxanium', 'Segoe UI', sans-serif;
+    --title-size: 28px;
+    --stone: #4a2840 url("img/game/zerg/stone.png");
+    --map-color: #46120e;
+    --map: url("img/game/zerg/map.png");
+    --minimap: url("img/game/zerg/minimap.png");
+    --spikes: url("img/game/zerg/spikes.png");
+    --tusk: url("img/game/zerg/tusk.png");
+    --works: url("img/game/zerg/works.png");
+    --education: url("img/game/zerg/education.png");
+    --research: url("img/game/zerg/research.png");
 }
 
 html {
@@ -71,21 +118,22 @@ button {
 }
 
 :focus-visible {
-    outline: 3px solid var(--gold);
+    outline: 3px solid var(--accent);
     outline-offset: 2px;
 }
 
 /* Rough rock, and wells sunk into it */
 .frame {
     border: 2px solid #000;
-    background: #4c3626 url("img/game/stone.png");
+    background: var(--stone);
     box-shadow: var(--bevel);
 }
 
 .inset {
     border: 2px solid #000;
     background: var(--dark);
-    box-shadow: -2px -2px 0 #2a1a12, 2px 2px 0 #94704a;
+    border-radius: var(--round);
+    box-shadow: var(--well);
 }
 
 /* Bone spikes along the top of a panel */
@@ -95,7 +143,7 @@ button {
     bottom: 100%;
     left: 4px;
     height: 22px;
-    background: url("img/game/spikes.png") 0 100% / 64px 22px repeat-x;
+    background: var(--spikes) 0 100% / 64px 22px repeat-x;
     image-rendering: pixelated;
     content: "";
 }
@@ -111,8 +159,27 @@ button {
 }
 
 .topbar h1 {
-    color: var(--gold);
-    font: 700 30px/1.2 'Almendra', 'Times New Roman', serif;
+    color: var(--accent);
+    font: 700 var(--title-size)/1.2 var(--title);
+}
+
+/* Design switch */
+.themes {
+    display: flex;
+    flex: none;
+    gap: 6px;
+    margin-left: auto;
+}
+
+.themes button {
+    min-width: 76px;
+    min-height: 44px;
+    padding: 0 14px;
+}
+
+.themes button[aria-pressed="true"] {
+    color: var(--accent);
+    box-shadow: var(--bevel), 0 0 0 2px var(--select);
 }
 
 .topbar a {
@@ -137,7 +204,7 @@ button {
 .minimap {
     position: relative;
     aspect-ratio: 8 / 5;
-    background: url("img/game/minimap.png") 0 0 / 100% 100%;
+    background: var(--minimap) 0 0 / 100% 100%;
     image-rendering: pixelated;
 }
 
@@ -146,7 +213,7 @@ button {
     width: 9px;
     height: 9px;
     border: 1px solid #000;
-    background: #e02818;
+    background: var(--enemy);
 }
 
 .minimap .works { left: 7%; top: 35%; }
@@ -169,7 +236,7 @@ button {
     grid-row: 1 / 3;
     width: 96px;
     height: 112px;
-    border: 2px solid #a07c50;
+    border: 2px solid var(--edge);
     object-fit: cover;
     object-position: 50% 45%;
 }
@@ -177,7 +244,7 @@ button {
 .health {
     align-self: end;
     height: 14px;
-    border: 2px solid #a07c50;
+    border: 2px solid var(--edge);
     background: #000;
 }
 
@@ -196,23 +263,27 @@ button {
 
 .hit,
 .command,
-.close {
+.close,
+.themes button {
+    border-radius: calc(var(--round) * .6);
     border: 2px solid #000;
-    background: #4c3626 url("img/game/stone.png");
+    background: var(--stone);
     box-shadow: var(--bevel);
     text-shadow: 1px 1px 0 #000;
 }
 
+.themes button:hover,
 .hit:hover,
 .command:hover,
 .close:hover {
-    color: var(--gold);
+    color: var(--accent);
 }
 
+.themes button:active,
 .hit:active,
 .command:active,
 .close:active {
-    box-shadow: inset 2px 2px 0 #24150e, inset -2px -2px 0 #b08a5c;
+    box-shadow: var(--pressed);
 }
 
 .commands {
@@ -222,7 +293,7 @@ button {
 
 .commands h2 {
     padding: 4px 0 6px;
-    color: var(--gold);
+    color: var(--accent);
     font-size: 16px;
 }
 
@@ -250,11 +321,20 @@ button {
     text-decoration: none;
 }
 
-.command img {
+.art {
+    display: block;
+    background: center / cover no-repeat;
+    image-rendering: pixelated;
+}
+
+.art.works { background-image: var(--works); }
+.art.education { background-image: var(--education); }
+.art.research { background-image: var(--research); }
+
+.command .art {
     width: 56px;
     height: 44px;
-    object-fit: cover;
-    object-position: 50% 40%;
+    background-position: 50% 40%;
 }
 
 .command .logo {
@@ -264,7 +344,7 @@ button {
 }
 
 .command[aria-expanded="true"] {
-    color: var(--gold);
+    color: var(--accent);
 }
 
 .js .command[aria-expanded="true"] {
@@ -277,7 +357,7 @@ button {
     min-height: 680px;
     overflow: hidden;
     border: 2px solid #000;
-    background: #16302e url("img/game/map.png") 0 0 / max(1920px, 100%) auto no-repeat;
+    background: var(--map-color) var(--map) 0 0 / max(1920px, 100%) auto no-repeat;
     image-rendering: pixelated;
 }
 
@@ -287,7 +367,7 @@ button {
     height: 224px;
 }
 
-.building img {
+.building .art {
     width: 100%;
     height: 100%;
 }
@@ -304,7 +384,7 @@ button {
 
 .building:hover span,
 .building.selected span {
-    color: var(--gold);
+    color: var(--accent);
 }
 
 .building.selected::before {
@@ -330,11 +410,12 @@ button {
 .panel {
     position: relative;
     padding: 16px;
+    border-radius: var(--round);
 }
 
 .panel h2 {
-    color: var(--gold);
-    font: 700 36px/1.1 'Almendra', 'Times New Roman', serif;
+    color: var(--accent);
+    font: 700 36px/1.1 var(--title);
     text-align: center;
     text-shadow: 2px 2px 0 #000;
 }
@@ -346,7 +427,7 @@ button {
     width: 52px;
     height: 48px;
     margin: -8px 6px;
-    background: url("img/game/tusk.png") 0 0 / 100% 100%;
+    background: var(--tusk) 0 0 / 100% 100%;
     image-rendering: pixelated;
     vertical-align: middle;
     content: "";
@@ -359,7 +440,7 @@ button {
 
 .panel h3 {
     margin-top: 12px;
-    color: var(--gold);
+    color: var(--accent);
     font-size: 16px;
     text-shadow: 1px 1px 0 #000;
 }
@@ -368,7 +449,8 @@ button {
     margin-top: 6px;
     border: 2px solid #000;
     background: var(--dark);
-    box-shadow: -2px -2px 0 #2a1a12, 2px 2px 0 #94704a;
+    border-radius: var(--round);
+    box-shadow: var(--well);
 }
 
 .panel h2 + .close + ul {
@@ -384,7 +466,7 @@ button {
 }
 
 .panel li + li {
-    border-top: 2px solid #3e2a1e;
+    border-top: 2px solid var(--rule);
 }
 
 .panel li img {
@@ -392,7 +474,7 @@ button {
 }
 
 .when {
-    color: #cbb697;
+    color: var(--soft);
 }
 
 .name a {
@@ -401,7 +483,7 @@ button {
 }
 
 .name a:hover {
-    color: var(--gold);
+    color: var(--accent);
 }
 
 .close {
@@ -428,6 +510,27 @@ button {
     transform: rotate(-45deg);
 }
 
+/* Zerg units are picked with a ring, and their health comes in cells */
+[data-theme="zerg"] .building.selected::before {
+    inset: 40% 4px 12px;
+    border-width: 3px;
+    border-radius: 50%;
+}
+
+[data-theme="zerg"] .building .art {
+    position: relative;
+}
+
+[data-theme="zerg"] .health i {
+    -webkit-mask: repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 10px);
+    mask: repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 10px);
+}
+
+[data-theme="zerg"] .panel::before {
+    right: 14px;
+    left: 14px;
+}
+
 /* Narrow windows: the details go below the map */
 @media (max-width: 1080px) {
     .map {
@@ -441,6 +544,10 @@ button {
         width: auto;
         margin: 0;
     }
+
+    .panel {
+        border-radius: var(--round) var(--round) 0 0;
+    }
 }
 
 @media (max-width: 760px) {
@@ -449,11 +556,26 @@ button {
     }
 
     .topbar {
-        padding: 6px 14px;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        padding: 6px 14px 12px;
+    }
+
+    .themes {
+        order: 1;
+        width: 100%;
+    }
+
+    .themes button {
+        flex: 1;
     }
 
     .topbar h1 {
         font-size: 21px;
+    }
+
+    [data-theme="zerg"] .topbar h1 {
+        font-size: 18px;
     }
 
     .topbar a {
@@ -502,7 +624,7 @@ button {
     }
 }
 
-@media (max-width: 370px) {
+@media (max-width: 370px), (min-width: 1081px) and (max-width: 1160px) {
     .panel h2::before,
     .panel h2::after {
         display: none;
