@@ -75,18 +75,54 @@ document.querySelectorAll(".nxtwdw").forEach(function (win) {
   makeDraggable(win);
 });
 
+let topZIndex = 2;
+
+function bringToFront(win) {
+  topZIndex += 1;
+  win.style.zIndex = topZIndex;
+}
+
 // open window //
 
-["works", "education", "research"].forEach(function (name) {
-  document.querySelector("." + name + "-open").addEventListener("click", function () {
-    document.querySelector("." + name + "-window").classList.remove("close_window");
-  });
-});
+function openWindow(win) {
+  win.classList.remove("close_window");
+  bringToFront(win);
+  win.focus({ preventScroll: true });
+  // On small screens the window opens below the main one, so bring it into view
+  win.scrollIntoView({ block: "nearest" });
+}
 
 // close window //
 
-document.querySelectorAll(".close-box").forEach(function (box) {
-  box.addEventListener("click", function () {
-    box.closest(".content").classList.add("close_window");
+function closeWindow(win, opener) {
+  win.classList.add("close_window");
+  // Return focus to the menu item, or to the page link if the menu is closed too
+  const openerVisible = opener && opener.getClientRects().length > 0;
+  (openerVisible ? opener : document.querySelector(".lite-link")).focus();
+}
+
+document.querySelector(".main-window .close-box").addEventListener("click", function () {
+  closeWindow(document.querySelector(".main-window"));
+});
+
+["works", "education", "research"].forEach(function (name) {
+  const win = document.querySelector("." + name + "-window");
+  const opener = document.querySelector("." + name + "-open");
+
+  opener.addEventListener("click", function () {
+    openWindow(win);
+  });
+  win.querySelector(".close-box").addEventListener("click", function () {
+    closeWindow(win, opener);
+  });
+  win.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeWindow(win, opener);
+  });
+});
+
+// Keep the keyboard focus from being hidden behind another window
+document.querySelectorAll(".content").forEach(function (win) {
+  win.addEventListener("focusin", function (event) {
+    if (event.target.matches(":focus-visible")) bringToFront(win);
   });
 });
