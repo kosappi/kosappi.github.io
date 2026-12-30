@@ -1,14 +1,14 @@
 """Draws every picture in img/game from scratch (nothing is taken from a game).
 
-Usage: pip install numpy pillow && python3 _tools/make_art.py
+Usage: pip install numpy pillow && python3 _tools/make_art.py [orc] [zerg]
 Buildings, trees and creatures are small 3D shapes, ray marched at sprite size.
 """
 import os
+import sys
 import numpy as np
 from PIL import Image
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "img", "game")
-rng = np.random.default_rng(1995)
 
 
 def noise(h, w, cell, seed):
@@ -55,12 +55,15 @@ def ball(p, c, r):
 
 # ---- materials ---------------------------------------------------------------
 
-STONE, HIDE, WOOD, DOOR, GOLD, GLOW, LEAF, FUR, SKIN, RED, ROCK, BONE, BARK = range(13)
+STONE, HIDE, WOOD, DOOR, GOLD, GLOW, LEAF, FUR, SKIN, RED, ROCK, BONE, BARK, \
+    FLESH, CHITIN, SPINE, EMBER, CRYSTAL, ASH = range(19)
 COLORS = {
     STONE: (112, 100, 96), HIDE: (152, 78, 44), WOOD: (124, 84, 50), DOOR: (28, 18, 16),
     GOLD: (240, 196, 48), GLOW: (150, 255, 70), LEAF: (92, 96, 34), FUR: (96, 66, 48),
     SKIN: (84, 150, 50), RED: (204, 30, 22), ROCK: (124, 100, 82), BONE: (232, 220, 184),
     BARK: (92, 68, 52),
+    FLESH: (150, 74, 104), CHITIN: (134, 72, 92), SPINE: (214, 178, 150), EMBER: (255, 168, 48),
+    CRYSTAL: (90, 170, 250), ASH: (98, 84, 84),
 }
 
 
@@ -81,10 +84,16 @@ def shade_texture(p, m):
     f = np.where(m == HIDE, np.where(stitch, 0.6, 0.78 + 0.45 * patch), f)
     # Upright logs
     f = np.where(m == WOOD, 0.72 + 0.4 * np.abs(np.sin((x + y) * 13)), f)
+    # Living tissue: mottled, with ribs
+    blot = np.sin(x * 5.1 + 1.3 * np.sin(y * 4.3)) * np.sin(y * 5.7 + z * 3.1) * np.sin(z * 6.3 + x * 2.2)
+    f = np.where(m == FLESH, 0.92 + 0.42 * blot, f)
+    f = np.where(m == CHITIN, (0.86 + 0.3 * blot) * np.where(np.mod(z + 0.1 * np.sin(x * 4), 0.3) < 0.08, 0.6, 1.08), f)
+    f = np.where(m == CRYSTAL, np.where(np.mod(x * 2 + z, 0.5) < 0.2, 1.25, 0.95), f)
     return f
 
 
-def render(parts, w, h, scale, turn=28, ground=None, seed=0, pitch=48, base_at=0.66):
+def render(parts, w, h, scale, turn=28, ground=None, seed=0, pitch=48, base_at=0.66,
+           soil=(134, 98, 58)):
     """Ray marches parts [(material, distance function)] into an RGBA sprite."""
     a, e = np.radians(turn), np.radians(pitch)
     view = np.array([0, np.cos(e), -np.sin(e)])
@@ -119,7 +128,7 @@ def render(parts, w, h, scale, turn=28, ground=None, seed=0, pitch=48, base_at=0
     lum = 0.42 + np.where(dark, 0, np.clip(n @ light, 0, 1)) * 0.82
     lum = np.where(mat == GLOW, 1.15, lum) * shade_texture(p, mat)
     # Flames: hot and yellow at the core, green towards the tips
-    lum = np.where(mat == GLOW, 0.72 + 0.5 * noise(h, w, 4, seed + 9) + 0.25 * np.clip(-n @ view, 0, 1), lum)
+    lum = np.where((mat == GLOW) | (mat == EMBER), 0.72 + 0.5 * noise(h, w, 4, seed + 9) + 0.25 * np.clip(-n @ view, 0, 1), lum)
     lum += (np.random.default_rng(seed).random(lum.shape) - 0.5) * 0.09
     base = np.array([COLORS[i] for i in range(len(COLORS))], float)[mat]
     rgb = base * lum[..., None]
@@ -136,7 +145,7 @@ def render(parts, w, h, scale, turn=28, ground=None, seed=0, pitch=48, base_at=0
         k = (np.abs(g[..., 0]) / ground[0]) ** 4 + (np.abs(g[..., 1]) / ground[1]) ** 4
         speck = noise(h, w, 3, seed + 5) * 0.6 + np.random.default_rng(seed + 6).random((h, w)) * 0.4
         dirt = ~hit & (k + (speck - 0.5) * 0.9 < 1)
-        earth = np.array([134, 98, 58]) * (0.72 + speck[..., None] * 0.5)
+        earth = np.array(soil) * (0.72 + speck[..., None] * 0.5)
         earth = np.where(dark_floor[..., None], earth * 0.55, earth)
         rgb = np.where(dirt[..., None], earth, rgb)
         alpha = np.where(dirt, 255, alpha)
@@ -271,7 +280,7 @@ def tusk_ornament():
     return im.crop((0, 0, 26, 24))
 
 
-def spikes():
+def spikes(light=(240, 230, 198), dark=(188, 168, 126), edge=(60, 44, 30)):
     """Strip of bone spikes that repeats sideways."""
     im = Image.new("RGBA", (32, 11))
     px = im.load()
@@ -281,7 +290,7 @@ def spikes():
             r = (y - top) / (11 - top) * half
             for x in range(-half, half + 1):
                 if abs(x) <= r:
-                    c = (60, 44, 30) if abs(x) > r - 1 else (240, 230, 198) if x < 0 else (188, 168, 126)
+                    c = edge if abs(x) > r - 1 else light if x < 0 else dark
                     px[(x0 + half + x) % 32, y] = c + (255,)
     return im
 
@@ -298,17 +307,186 @@ def mine():
                   72, 62, 16, 10, (2.0, 1.6), 9)
 
 
+# ---- zerg ---------------------------------------------------------------------
+
+def blend(k, *shapes):
+    """Joins shapes softly, like tissue."""
+    def f(p):
+        d = np.stack([s(p) for s in shapes])
+        low = d.min(0)
+        return low - k * np.log(np.exp(-(d - low) / k).sum(0))
+    return f
+
+
+def limb(points, r0, r1, n=13):
+    """Tapering limb along a quadratic curve of three points."""
+    a, b, c = (np.array(q, float) for q in points)
+    dots = [((1 - t) ** 2 * a + 2 * t * (1 - t) * b + t * t * c, r0 + (r1 - r0) * t) for t in np.linspace(0, 1, n)]
+    return lambda p: np.min([np.linalg.norm(p - q, axis=-1) - k for q, k in dots], 0)
+
+
+def around(angles):
+    return [(np.cos(np.radians(a)), np.sin(np.radians(a))) for a in angles]
+
+
+def hives():
+    # Works: a great mound on arched legs, with a glowing mouth on top
+    legs = [limb(((c * 0.9, n * 0.9, 1.1), (c * 2.0, n * 2.0, 1.75), (c * 2.25, n * 2.2, 0)), 0.34, 0.12)
+            for c, n in around((-155, -115, -65, -25, 30, 90, 150))]
+    rim = [lambda p, c=c, n=n: ball(p, (c * 0.72, n * 0.72, 1.72), 0.26) for c, n in around(range(0, 360, 45))]
+    nest = [(CHITIN, blend(0.1, lambda p: ball(p, (0, 0, 0.55), (1.5, 1.45, 1.35)), *legs)),
+            (FLESH, blend(0.07, *rim)),
+            (EMBER, lambda p: ball(p, (0, 0, 1.72), (0.6, 0.6, 0.2))),
+            (FLESH, blend(0.08, lambda p: ball(p, (-0.95, -0.95, 0.62), 0.4), lambda p: ball(p, (0.95, -0.95, 0.6), 0.42),
+                          lambda p: ball(p, (0, -1.35, 0.36), (0.6, 0.4, 0.46)))),
+            (DOOR, lambda p: ball(p, (0, -1.68, 0.34), (0.32, 0.16, 0.3))),
+            (EMBER, lambda p: np.minimum(ball(p, (-1.05, -1.25, 0.72), 0.13), ball(p, (1.05, -1.27, 0.7), 0.13)))]
+    for c, n in around((-140, -90, -40, 10, 60, 120, 170)):
+        nest.append((SPINE, limb(((c * 0.85, n * 0.85, 1.7), (c * 1.35, n * 1.35, 2.1), (c * 1.0, n * 1.0, 2.75)), 0.15, 0.03)))
+
+    # Education: a brood pool under a cage of ribs
+    ring = [lambda p, c=c, n=n: ball(p, (c * 1.5, n * 1.35, 0.22), (0.46, 0.46, 0.42)) for c, n in around(range(0, 360, 30))]
+    pool = [(CHITIN, blend(0.1, *ring)),
+            (GLOW, lambda p: cyl(p, (0, 0, 0), 1.4, 0.3)),
+            (GLOW, lambda p: np.min([ball(p, q, k) for q, k in (((-0.4, -0.3, 0.32), 0.24), ((0.45, 0.2, 0.32), 0.3),
+                                                               ((0.1, -0.7, 0.32), 0.16), ((-0.6, 0.5, 0.3), 0.18))], 0)),
+            (FLESH, blend(0.1, lambda p: ball(p, (0.2, 1.65, 0.6), (0.95, 0.6, 0.95)), lambda p: ball(p, (-0.85, 1.5, 0.4), 0.55),
+                          lambda p: ball(p, (1.2, 1.4, 0.4), 0.5))),
+            (EMBER, lambda p: np.min([ball(p, (-0.15, 1.12, 0.95), 0.13), ball(p, (0.22, 1.08, 1.05), 0.15), ball(p, (0.56, 1.12, 0.95), 0.13)], 0))]
+    for y in (-0.75, -0.05, 0.65):
+        for side in (-1, 1):
+            pool.append((SPINE, limb(((side * 1.6, y, 0.3), (side * 1.75, y, 1.9), (side * 0.25, y, 1.95)), 0.17, 0.05, 30)))
+
+    # Research: a twisted spire that grips a glowing brain
+    turns = [lambda p, i=i: ball(p, (0.2 * np.sin(i * 0.8), 0.14 * np.cos(i * 0.8), 0.3 + i * 0.32), 0.84 - i * 0.058) for i in range(9)]
+    roots = [limb(((c * 0.4, n * 0.4, 0.9), (c * 1.2, n * 1.2, 0.75), (c * 1.95, n * 1.85, 0)), 0.32, 0.09)
+             for c, n in around((-165, -120, -60, -15, 40, 140))]
+    spire = [(CHITIN, blend(0.08, *turns, *roots)),
+             (FLESH, lambda p: ball(p, (0.1, 0, 3.0), (0.66, 0.66, 0.3))),
+             (GLOW, lambda p: ball(p, (0.1, 0, 3.4), 0.42)),
+             (EMBER, lambda p: np.min([ball(p, (0.1, -0.78, 1.15), 0.15), ball(p, (0.42, -0.6, 1.75), 0.12), ball(p, (-0.32, -0.62, 1.6), 0.12)], 0))]
+    for c, n in around((-150, -90, -30, 30, 90, 150)):
+        spire.append((SPINE, limb(((0.1 + c * 0.5, n * 0.5, 2.9), (0.1 + c * 1.35, n * 1.35, 3.5), (0.1 + c * 0.4, n * 0.4, 4.25)), 0.16, 0.03)))
+    # No earth under these: the map already has creep there
+    return {"works": render(nest, 112, 112, 21.5, 0, None, 1, base_at=0.6),
+            "education": render(pool, 112, 112, 21, 24, None, 2, base_at=0.6),
+            "research": render(spire, 112, 112, 20, 14, None, 3, base_at=0.7)}
+
+
+def growth(seed):
+    """Rock needles and spore stalks that stand in for trees."""
+    r = np.random.default_rng(seed + 50)
+    if seed == 0:
+        bend = r.uniform(-0.4, 0.4)
+        return render([(CHITIN, limb(((0, 0, 0), (bend, 0, 0.9), (bend * 1.4, 0, 1.7)), 0.2, 0.1)),
+                       (FLESH, lambda p: ball(p, (bend * 1.4, 0, 1.9), (0.5, 0.5, 0.36))),
+                       (EMBER, lambda p: np.min([ball(p, (bend * 1.4 + x, -0.32, 2.06), 0.12) for x in (-0.2, 0.18)], 0))],
+                      32, 42, 12.5, 0, None, seed)
+    parts = [spike(r.uniform(-0.4, 0.4), r.uniform(-0.3, 0.3), 0, r.uniform(0.3, 0.5), r.uniform(1.1, 2.5), ASH) for _ in range(4)]
+    return render(parts, 32, 42, 12.5, 0, None, seed)
+
+
+def larva(flip):
+    s = render([(FLESH, blend(0.05, *[lambda p, i=i: ball(p, (-0.6 + i * 0.3, 0.1 * np.sin(i * 1.6), 0.26), 0.3 - abs(i - 2) * 0.045) for i in range(5)])),
+                (EMBER, lambda p: ball(p, (-0.82, -0.1, 0.36), 0.11)),
+                (SPINE, limb(((0.6, 0, 0.3), (0.9, 0, 0.3), (0.95, 0, 0.6)), 0.09, 0.03, 6))], 24, 20, 12, 15, None, 7)
+    return s.transpose(Image.Transpose.FLIP_LEFT_RIGHT) if flip else s
+
+
+def crawler():
+    parts = [(CHITIN, lambda p: ball(p, (0, 0.1, 0.6), (0.44, 0.55, 0.36))),
+             (FLESH, lambda p: ball(p, (0, -0.42, 0.62), (0.24, 0.24, 0.2))),
+             (EMBER, lambda p: np.minimum(ball(p, (-0.1, -0.62, 0.68), 0.07), ball(p, (0.1, -0.62, 0.68), 0.07)))]
+    for side in (-1, 1):
+        parts.append((SPINE, limb(((side * 0.3, -0.2, 0.6), (side * 0.85, -0.5, 0.95), (side * 0.4, -0.95, 0.3)), 0.11, 0.03, 9)))
+        parts += [(CHITIN, limb(((side * 0.3, y, 0.5), (side * 0.75, y, 0.8), (side * 0.85, y, 0)), 0.09, 0.05, 7)) for y in (0.05, 0.4)]
+    return render(parts, 30, 28, 14, 12, None, 8)
+
+
+def crystals():
+    r = np.random.default_rng(12)
+    parts = []
+    for i in range(9):
+        x, y, h = -1.3 + i * 0.33, r.uniform(-0.6, 0.6), r.uniform(0.7, 1.5)
+        parts.append((CRYSTAL, lambda p, x=x, y=y, h=h: np.minimum(cyl(p, (x, y, 0), 0.2, h, 0.24), cyl(p, (x, y, h), 0.24, 0.35, 0.01))))
+    return render(parts, 72, 62, 16, 10, (1.8, 1.2), 9, soil=(84, 72, 72))
+
+
+def claw_ornament():
+    im = render([(SPINE, limb(((-0.3, 0, 0.1), (1.35, 0, 0.6), (0.15, 0, 2.15)), 0.32, 0.09, 30)),
+                 (FLESH, lambda p: ball(p, (-0.35, 0, 0.12), (0.52, 0.4, 0.4))),
+                 (EMBER, lambda p: ball(p, (-0.35, -0.36, 0.2), 0.15))], 26, 26, 11, 0, None, 5, 12, 0.85)
+    im.putalpha(im.getchannel("A").point(lambda a: 255 if a == 255 else 0))
+    return im.crop((0, 0, 26, 24))
+
+
+def hide(size=96):
+    """Seamless living hide for the frame: swollen cells with dark creases between them."""
+    r = np.random.default_rng(31)
+    pts = r.random((46, 2)) * size
+    y, x = np.mgrid[0:size, 0:size]
+    d = np.sort([np.hypot((x - a + size / 2) % size - size / 2, ((y - b + size / 2) % size - size / 2) * 1.5) for a, b in pts], 0)
+    bump = np.clip((d[1] - d[0]) / 7, 0, 1) ** 0.6
+    light = bump - np.roll(bump, (1, 1), (0, 1))
+    v = 0.5 + bump * 0.5 + light * 0.9 + (r.random((size, size)) - 0.5) * 0.08
+    rgb = v[..., None] * np.array([92, 48, 74])
+    return Image.fromarray((np.round(rgb / 8) * 8).clip(0, 255).astype(np.uint8))
+
+
 # ---- map -----------------------------------------------------------------------
 
-def world(w=960, h=600):
+ORC_LAND = {
+    "ground": [[66, 62, 26], [76, 72, 30], [86, 80, 34], [98, 90, 42]],
+    "earth": [[86, 50, 32], [100, 60, 38], [114, 70, 44], [130, 84, 54]],
+    "sea": [[16, 42, 44], [20, 50, 50], [26, 60, 56], [58, 98, 78]], "foam": [136, 156, 116],
+    "trees": lambda: [tree(i) for i in (0, 1, 2, 5, 6, 3, 4)],
+    "creatures": lambda: (mine(), boar(0), boar(1), worker()),
+}
+ZERG_LAND = {
+    "ground": [[58, 48, 50], [68, 56, 56], [78, 64, 62], [92, 76, 72]],
+    "earth": [[44, 34, 38], [52, 40, 44], [60, 48, 50], [70, 56, 56]],
+    "sea": None, "foam": [255, 214, 96],
+    "trees": lambda: [growth(i) for i in range(7)],
+    "creatures": lambda: (crystals(), larva(0), larva(1), crawler()),
+}
+
+
+def lava(h, w):
+    """Dark crust with glowing cracks."""
+    n = noise(h, w, 26, 11) * 0.6 + noise(h, w, 9, 12) * 0.4
+    crack = np.clip(1 - np.abs(n - 0.5) * 9, 0, 1)
+    heat = np.clip(crack * 0.9 + noise(h, w, 60, 13) * 0.5 - 0.12, 0, 1)
+    ramp = np.array([[70, 18, 14], [112, 26, 14], [160, 40, 14], [212, 72, 18], [248, 130, 34], [255, 196, 80]])
+    return ramp[(heat * 5.99).astype(int)]
+
+
+def creep(img, h, w):
+    """Living carpet that spreads around the buildings."""
+    y, x = np.mgrid[0:h, 0:w]
+    reach = np.min([np.hypot(x - a, (y - b) * 1.25) - k for a, b, k in
+                    ((66, 160, 118), (182, 92, 104), (188, 214, 112), (330, 150, 66), (396, 200, 40))], 0)
+    reach = reach + (noise(h, w, 22, 41) - 0.5) * 62 + (noise(h, w, 6, 42) - 0.5) * 16
+    n = noise(h, w, 13, 43) * 0.6 + noise(h, w, 5, 44) * 0.4
+    vein = np.abs(n - 0.5) < 0.035
+    speck = np.random.default_rng(45).random((h, w))
+    tones = np.array([[60, 34, 54], [70, 40, 61], [80, 47, 69], [93, 57, 79]])
+    flesh = tones[np.clip((n * 0.8 + speck * 0.3) * 5 - 0.9, 0, 3).astype(int)].astype(float)
+    flesh = np.where(vein[..., None], [108, 64, 88], flesh)
+    flesh = np.where((reach > -5)[..., None], [140, 84, 112], flesh)
+    flesh = np.where((reach > -2)[..., None], [48, 24, 42], flesh)
+    return np.where((reach < 0)[..., None], flesh, img)
+
+
+def world(land, w=960, h=600):
+    rng = np.random.default_rng(1995)
     y, x = np.mgrid[0:h, 0:w]
     speck = np.random.default_rng(4).random((h, w))
     big, mid, fine = noise(h, w, 60, 1), noise(h, w, 14, 2), noise(h, w, 4, 3)
 
-    grass = np.array([[66, 62, 26], [76, 72, 30], [86, 80, 34], [98, 90, 42]])
+    grass = np.array(land["ground"])
     tone = np.clip((big * 0.35 + mid * 0.35 + fine * 0.3 + (speck - 0.5) * 0.35) * 6 - 1.1, 0, 3).astype(int)
     img = grass[tone].astype(float)
-    earth = np.array([[86, 50, 32], [100, 60, 38], [114, 70, 44], [130, 84, 54]])
+    earth = np.array(land["earth"])
     etone = np.clip((mid * 0.4 + fine * 0.4 + speck * 0.35) * 5 - 0.9, 0, 3).astype(int)
 
     # Trodden road between the buildings, and a few bare patches
@@ -316,19 +494,25 @@ def world(w=960, h=600):
     bare = (road + (fine - 0.5) * 14 < 0) | (big * 0.6 + mid * 0.4 > 0.64)
     img = np.where(bare[..., None], earth[etone], img)
 
+    if land is ZERG_LAND:
+        img = creep(img, h, w)
+
     # Sea along the bottom
     coast = 345 + 26 * np.sin(x / 85 + 0.6) + 14 * np.sin(x / 31) + (mid - 0.5) * 30 - np.maximum(0, x - 520) * 0.25
     depth = y - coast + (fine - 0.5) * 9
     img = np.where((depth > -13)[..., None], earth[etone] * 0.96, img)
     img = np.where((depth > -3)[..., None], earth[etone] * 0.55, img)
-    sea = np.array([[16, 42, 44], [20, 50, 50], [26, 60, 56], [58, 98, 78]])
     wave = noise(h, w * 1, 5, 11) * 0.6 + noise(h, w, 18, 12) * 0.5 + (speck - 0.5) * 0.12
-    img = np.where((depth > 1)[..., None], sea[np.clip(wave * 5 - 1.2, 0, 3).astype(int)], img)
-    img = np.where(((depth > 1) & (depth < 4))[..., None], np.array([136, 156, 116]), img)
+    if land["sea"]:
+        sea = np.array(land["sea"])[np.clip(wave * 5 - 1.2, 0, 3).astype(int)]
+    else:
+        sea = lava(h, w)
+    img = np.where((depth > 1)[..., None], sea, img)
+    img = np.where(((depth > 1) & (depth < 4))[..., None], np.array(land["foam"]), img)
     out = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).convert("RGBA")
 
     # Forest: dense at the top, on the far right and in a few groves
-    trees = [tree(i) for i in (0, 1, 2, 5, 6, 3, 4)]
+    trees = land["trees"]()
     grove = noise(h, w, 46, 21)
     spots = []
     for ty in range(-6, h, 9):
@@ -344,8 +528,9 @@ def world(w=960, h=600):
     for ty, tx in sorted(spots):
         t = trees[rng.integers(len(trees))]
         out.alpha_composite(t, (max(tx - 16, 0), max(ty - 27, 0))) if tx - 16 + 32 <= w and ty + 15 <= h else None
-    for s, at in [(mine(), (452, 62)), (boar(0), (232, 262)), (boar(1), (254, 276)), (boar(0), (22, 292)),
-                  (worker(), (128, 226)), (worker(), (396, 196))]:
+    pile, left, right_one, hand = land["creatures"]()
+    for s, at in [(pile, (452, 62)), (left, (232, 262)), (right_one, (254, 276)), (left, (22, 292)),
+                  (hand, (128, 226)), (hand, (396, 196))]:
         out.alpha_composite(s, at)
     return out.convert("RGB")
 
@@ -363,19 +548,27 @@ def stone(size=96):
     return Image.fromarray((np.round(rgb / 8) * 8).clip(0, 255).astype(np.uint8))
 
 
+def save(im, folder, name, colors=128):
+    os.makedirs(os.path.join(OUT, folder), exist_ok=True)
+    if im.mode == "RGB":
+        im = im.quantize(colors, dither=Image.Dither.NONE)
+    im.save(os.path.join(OUT, folder, name + ".png"), optimize=True)
+
+
+def draw(folder, houses, land, frame, ornament, teeth):
+    for name, im in houses.items():
+        save(im, folder, name)
+    m = world(land)
+    save(m, folder, "map")
+    save(m.resize((192, 120), Image.Resampling.BOX), folder, "minimap", 64)
+    save(frame, folder, "stone", 32)
+    save(ornament, folder, "tusk")
+    save(teeth, folder, "spikes")
+
+
 if __name__ == "__main__":
-    os.makedirs(OUT, exist_ok=True)
-
-    def save(im, name, colors=128):
-        if im.mode == "RGB":
-            im = im.quantize(colors, dither=Image.Dither.NONE)
-        im.save(os.path.join(OUT, name + ".png"), optimize=True)
-
-    for name, im in buildings().items():
-        save(im, name)
-    m = world()
-    save(m, "map")
-    save(m.resize((192, 120), Image.Resampling.BOX), "minimap", 64)
-    save(stone(), "stone", 32)
-    save(tusk_ornament(), "tusk")
-    save(spikes(), "spikes")
+    wanted = sys.argv[1:] or ["orc", "zerg"]
+    if "orc" in wanted:
+        draw("orc", buildings(), ORC_LAND, stone(), tusk_ornament(), spikes())
+    if "zerg" in wanted:
+        draw("zerg", hives(), ZERG_LAND, hide(), claw_ornament(), spikes((232, 190, 176), (166, 104, 116), (52, 22, 40)))
