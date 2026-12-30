@@ -226,7 +226,7 @@ button {
 
 .unit {
     display: grid;
-    grid-template-columns: 96px 1fr;
+    grid-template-columns: 94px 1fr;
     gap: 10px 12px;
     align-items: center;
     padding: 10px;
@@ -234,11 +234,10 @@ button {
 
 .unit img {
     grid-row: 1 / 3;
-    width: 96px;
+    /* 15x18 art at exactly 6 times its size, plus the border */
+    width: 94px;
     height: 112px;
     border: 2px solid var(--edge);
-    object-fit: cover;
-    object-position: 50% 45%;
 }
 
 .health {
