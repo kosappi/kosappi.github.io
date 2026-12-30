@@ -8,49 +8,57 @@ $(function () {
   $(".nxtwdw").draggable();
 });
 
-// open window //
+var topZIndex = 2;
 
-function openWindow(selector) {
-  var win = $(selector).removeClass("close_window")[0];
-  // On small screens the window opens below the main one, so bring it into view
-  win.scrollIntoView({ block: "nearest" });
+function bringToFront($window) {
+  topZIndex += 1;
+  $window.css("z-index", topZIndex);
 }
 
-$(function () {
-  $(".works-open").click(function () {
-    openWindow(".works-window");
-  });
-});
-$(function () {
-  $(".education-open").click(function () {
-    openWindow(".education-window");
-  });
-});
-$(function () {
-  $(".research-open").click(function () {
-    openWindow(".research-window");
-  });
-});
+// open window //
+
+function openWindow($window) {
+  $window.removeClass("close_window");
+  bringToFront($window);
+  $window[0].focus({ preventScroll: true });
+  // On small screens the window opens below the main one, so bring it into view
+  $window[0].scrollIntoView({ block: "nearest" });
+}
 
 // close window //
 
+function closeWindow($window, $opener) {
+  $window.addClass("close_window");
+  // Return focus to the menu item, or to the page link if the menu is closed too
+  ($opener.is(":visible") ? $opener : $(".lite-link")).trigger("focus");
+}
+
 $(function () {
   $(".close-active-1").click(function () {
-    $(".main-window").toggleClass("close_window");
+    closeWindow($(".main-window"), $());
   });
-});
-$(function () {
-  $(".close-active-2").click(function () {
-    $(".works-window").toggleClass("close_window");
+
+  $.each({ works: 2, education: 3, research: 4 }, function (name, number) {
+    var $window = $("." + name + "-window");
+    var $opener = $("." + name + "-open");
+
+    $opener.click(function () {
+      openWindow($window);
+    });
+    $(".close-active-" + number).click(function () {
+      closeWindow($window, $opener);
+    });
+    $window.on("keydown", function (event) {
+      if (event.key === "Escape") {
+        closeWindow($window, $opener);
+      }
+    });
   });
-});
-$(function () {
-  $(".close-active-3").click(function () {
-    $(".education-window").toggleClass("close_window");
-  });
-});
-$(function () {
-  $(".close-active-4").click(function () {
-    $(".research-window").toggleClass("close_window");
+
+  // Keep the keyboard focus from being hidden behind another window
+  $(".content").on("focusin", function (event) {
+    if (event.target.matches(":focus-visible")) {
+      bringToFront($(this));
+    }
   });
 });

@@ -1,5 +1,5 @@
 ﻿<!doctype html>
-<html lang="en">
+<html lang="ja">
 
 <head>
   <meta charset="UTF-8">
@@ -17,53 +17,52 @@
   <!-- main -->
 
   <div id="content" class="content main-window">
-    <div class="control-box close-box close-active-1"><a class="control-box-inner"></a></div>
-    <div class="control-box zoom-box">
+    <div class="control-box close-box close-active-1"><button type="button" class="control-box-inner" aria-label="メインウィンドウを閉じる"></button></div>
+    <div class="control-box zoom-box" aria-hidden="true">
       <div class="control-box-inner">
         <div class="zoom-box-inner"></div>
       </div>
     </div>
-    <div class="control-box windowshade-box">
+    <div class="control-box windowshade-box" aria-hidden="true">
       <div class="control-box-inner">
         <div class="windowshade-box-inner"></div>
       </div>
     </div>
     <div class="title">
-      <h1>Welcome to Kosappi.net</h1>
+      <h1 id="main-title">Welcome to Kosappi.net</h1>
     </div>
     <div class="inner">
       <div class="menu_wrapper">
-        <nav id="menu">
-          <dl>
-            <button type="button" class="collapsible"><span><img src="img/plain_folder.png"></span>Favorites</button>
+        <nav id="menu" aria-labelledby="main-title">
+          <div class="menu-list">
+            <button type="button" class="collapsible" aria-expanded="true"><span><img src="img/plain_folder.png" alt=""></span>Favorites</button>
             <ul class="btncontent">
-              <li><span><img src="img/works_parent.png"></span>
-                <div class="works-open">Works</div>
+              <li><span><img src="img/works_parent.png" alt=""></span>
+                <button type="button" class="window-open works-open" aria-haspopup="dialog">Works</button>
               </li>
-              <li> <span><img src="img/education_parent.png"></span>
-                <div class="education-open">Education</div>
+              <li> <span><img src="img/education_parent.png" alt=""></span>
+                <button type="button" class="window-open education-open" aria-haspopup="dialog">Education</button>
               </li>
-              <li> <span><img src="img/research_parent.png"></span>
-                <div class="research-open">Research</div>
+              <li> <span><img src="img/research_parent.png" alt=""></span>
+                <button type="button" class="window-open research-open" aria-haspopup="dialog">Research</button>
               </li>
             </ul>
-            <button type="button" class="collapsible"><span><img src="img/plain_folder.png"></span>Devices</button>
+            <button type="button" class="collapsible" aria-expanded="true"><span><img src="img/plain_folder.png" alt=""></span>Devices</button>
             <ul class="btncontent">
-              <li><span><img src="img/twitter.png"></span>
+              <li><span><img src="img/twitter.png" alt=""></span>
                 <a href="https://twitter.com/kosappi">Twitter</a></li>
-              <li> <span><img src="img/github.png"></span>
+              <li> <span><img src="img/github.png" alt=""></span>
                 <a href="https://github.com/kosappi">Github</a></li>
-              <li> <span><img src="img/wantedly.png"></span>
+              <li> <span><img src="img/wantedly.png" alt=""></span>
                 <a href="https://www.wantedly.com/id/kosappi">Wantedly</a></li>
-              <li> <span><img src="img/weblog.png"></span>
+              <li> <span><img src="img/weblog.png" alt=""></span>
                 <a href="https://blog.kosappi.net">Weblog</a></li>
             </ul>
-            </dd>
-          </dl>
+          </div>
         </nav>
       </div>
       <div class="icon">
-        <a href="lite/index.html"><img src="img/lowbit-profile.png" /></a>
+        <a href="lite/index.html"><img src="img/lowbit-profile.png" alt="kosappiの顔写真（軽量版ページへ）" /></a>
         <div class="btn_wrapper">
           <button class="command_button">Hit Me!</button>
         </div>
@@ -73,74 +72,73 @@
 
   <!-- works -->
 
-  <div id="content" class="content nxtwdw works-window close_window">
-    <div class="control-box close-box close-active-2"><a class="control-box-inner"></a></div>
-    <div class="control-box zoom-box">
+  <div id="content" class="content nxtwdw works-window close_window" role="dialog" aria-labelledby="works-title" tabindex="-1">
+    <div class="control-box close-box close-active-2"><button type="button" class="control-box-inner" aria-label="Worksを閉じる"></button></div>
+    <div class="control-box zoom-box" aria-hidden="true">
       <div class="control-box-inner">
         <div class="zoom-box-inner"></div>
       </div>
     </div>
-    <div class="control-box windowshade-box">
+    <div class="control-box windowshade-box" aria-hidden="true">
       <div class="control-box-inner">
         <div class="windowshade-box-inner"></div>
       </div>
     </div>
     <div class="title">
-      <h1>Works</h1>
+      <h1 id="works-title">Works</h1>
     </div>
     <div class="extention-inner">
-      <div class="extention-icon"><img src="img/works_banner.png" /></div>
+      <div class="extention-icon"><img src="img/works_banner.png" alt="Kosappi Works" /></div>
       <div class="extention-spec-wrapper">
         <div><strong>Built-in Memory:</strong> 256MB</div>
         <div><strong>Virtual Memory:</strong> Off</div>
         <div><strong>Largest Unused Block:</strong> 245.6MB</div>
       </div>
       <div class="extention-menu_wrapper">
-        <nav id="menu">
-          <dl>
-            <button type="button" class="collapsible"><span><img src="img/works_parent.png"></span>Current</button>
+        <nav id="menu" aria-labelledby="works-title">
+          <div class="menu-list">
+            <button type="button" class="collapsible" aria-expanded="true"><span><img src="img/works_parent.png" alt=""></span>Current</button>
             <ul class="btncontent">
-              <li> <span><img src="img/buffetcode.png"></span>
+              <li> <span><img src="img/buffetcode.png" alt=""></span>
                 <div class="extention-menu non-clickable">
                   <div class="non-clickable">バフェットコード株式会社</div>
                   <div class="non-clickable">2017-01..</div>
                 </div>
-                <img class="bar" src="img/good_old_bar.png" id="imageArea2" />
+                <img class="bar" src="img/good_old_bar.png" alt="" id="imageArea2" />
               </li>
             </ul>
-            <button type="button" class="collapsible"><span><img src="img/works_parent.png"></span>Past</button>
+            <button type="button" class="collapsible" aria-expanded="true"><span><img src="img/works_parent.png" alt=""></span>Past</button>
             <ul class="btncontent">
-              <li><span><img src="img/alpaca.png"></span>
+              <li><span><img src="img/alpaca.png" alt=""></span>
                 <div class="extention-menu non-clickable">
                   <div class="non-clickable">AlpacaJapan株式会社</div>
                   <div class="non-clickable">2022-02..2025-01</div>
                 </div>
-                <img class="bar" src="img/good_old_bar.png" id="imageArea" />
+                <img class="bar" src="img/good_old_bar.png" alt="" id="imageArea" />
               </li>
-              <li><span><img src="img/misoca.png"></span>
+              <li><span><img src="img/misoca.png" alt=""></span>
                 <div class="extention-menu non-clickable">
                   <div class="non-clickable">株式会社Misoca</div>
                   <div class="non-clickable">2017-10..2022-01</div>
                 </div>
-                <img class="bar" src="img/good_old_bar.png" id="imageArea3" />
+                <img class="bar" src="img/good_old_bar.png" alt="" id="imageArea3" />
               </li>
-              <li><span><img src="img/brandingengineer.png"></span>
+              <li><span><img src="img/brandingengineer.png" alt=""></span>
                 <div class="extention-menu non-clickable">
                   <div class="non-clickable">株式会社Branding Engineer</div>
                   <div class="non-clickable">2016-09..2017-09</div>
                 </div>
-                <img class="bar" src="img/good_old_bar.png" id="imageArea3" />
+                <img class="bar" src="img/good_old_bar.png" alt="" id="imageArea3" />
               </li>
-              <li> <span><img src="img/yahoo.png"></span>
+              <li> <span><img src="img/yahoo.png" alt=""></span>
                 <div class="extention-menu">
                   <div class="non-clickable">ヤフー株式会社</div>
                   <div class="non-clickable">2014-04..2016-08</div>
                 </div>
-                <img class="bar" src="img/good_old_bar.png" id="imageArea4" />
+                <img class="bar" src="img/good_old_bar.png" alt="" id="imageArea4" />
               </li>
             </ul>
-            </dd>
-          </dl>
+          </div>
         </nav>
       </div>
     </div>
@@ -148,58 +146,57 @@
 
   <!-- education -->
 
-  <div id="content" class="content nxtwdw education-window close_window">
-    <div class="control-box close-box close-active-3"><a class="control-box-inner"></a></div>
-    <div class="control-box zoom-box">
+  <div id="content" class="content nxtwdw education-window close_window" role="dialog" aria-labelledby="education-title" tabindex="-1">
+    <div class="control-box close-box close-active-3"><button type="button" class="control-box-inner" aria-label="Educationを閉じる"></button></div>
+    <div class="control-box zoom-box" aria-hidden="true">
       <div class="control-box-inner">
         <div class="zoom-box-inner"></div>
       </div>
     </div>
-    <div class="control-box windowshade-box">
+    <div class="control-box windowshade-box" aria-hidden="true">
       <div class="control-box-inner">
         <div class="windowshade-box-inner"></div>
       </div>
     </div>
     <div class="title">
-      <h1>Education</h1>
+      <h1 id="education-title">Education</h1>
     </div>
     <div class="extention-inner">
-      <div class="extention-icon"><img src="img/education_banner.png" /></div>
+      <div class="extention-icon"><img src="img/education_banner.png" alt="Kosappi Education" /></div>
       <div class="extention-spec-wrapper">
         <div><strong>Built-in Memory:</strong> 256MB</div>
         <div><strong>Virtual Memory:</strong> Off</div>
         <div><strong>Largest Unused Block:</strong> 245.6MB</div>
       </div>
       <div class="extention-menu_wrapper">
-        <nav id="menu">
-          <dl>
-            <button type="button" class="collapsible"><span><img
-                  src="img/education_parent.png"></span>Education</button>
+        <nav id="menu" aria-labelledby="education-title">
+          <div class="menu-list">
+            <button type="button" class="collapsible" aria-expanded="true"><span><img
+                  src="img/education_parent.png" alt=""></span>Education</button>
             <ul class="btncontent">
-              <li><span><img src="img/education_icon.png"></span>
+              <li><span><img src="img/education_icon.png" alt=""></span>
                 <div class="extention-menu non-clickable">
                   <div class="non-clickable">豊橋技術科学大学 工学研究科 情報・知能工学専攻<br>Master of Engineering</div>
                   <div class="non-clickable">2012-04..2014-03</div>
                 </div>
-                <img class="bar" src="img/good_old_bar.png" id="imageArea5" />
+                <img class="bar" src="img/good_old_bar.png" alt="" id="imageArea5" />
               </li>
-              <li> <span><img src="img/education_icon.png"></span>
+              <li> <span><img src="img/education_icon.png" alt=""></span>
                 <div class="extention-menu non-clickable">
                   <div class="non-clickable">豊橋技術科学大学 工学部 情報工学課程<br>Bachelor of Engineering</div>
                   <div class="non-clickable">2010-04..2012-03</div>
                 </div>
-                <img class="bar" src="img/good_old_bar.png" id="imageArea6" />
+                <img class="bar" src="img/good_old_bar.png" alt="" id="imageArea6" />
               </li>
-              <li><span><img src="img/education_icon.png"></span>
+              <li><span><img src="img/education_icon.png" alt=""></span>
                 <div class="extention-menu non-clickable">
                   <div class="non-clickable">熊本電波工業高等専門学校 情報工学科</div>
                   <div class="non-clickable">2005-04..2010-03</div>
                 </div>
-                <img class="bar" src="img/good_old_bar.png" id="imageArea7" />
+                <img class="bar" src="img/good_old_bar.png" alt="" id="imageArea7" />
               </li>
             </ul>
-            </dd>
-          </dl>
+          </div>
         </nav>
       </div>
     </div>
@@ -207,23 +204,23 @@
 
   <!-- research -->
 
-  <div id="content" class="content nxtwdw research-window close_window">
-    <div class="control-box close-box close-active-4"><a class="control-box-inner"></a></div>
-    <div class="control-box zoom-box">
+  <div id="content" class="content nxtwdw research-window close_window" role="dialog" aria-labelledby="research-title" tabindex="-1">
+    <div class="control-box close-box close-active-4"><button type="button" class="control-box-inner" aria-label="Researchを閉じる"></button></div>
+    <div class="control-box zoom-box" aria-hidden="true">
       <div class="control-box-inner">
         <div class="zoom-box-inner"></div>
       </div>
     </div>
-    <div class="control-box windowshade-box">
+    <div class="control-box windowshade-box" aria-hidden="true">
       <div class="control-box-inner">
         <div class="windowshade-box-inner"></div>
       </div>
     </div>
     <div class="title">
-      <h1>Research</h1>
+      <h1 id="research-title">Research</h1>
     </div>
     <div class="extention-inner">
-      <div class="extention-icon"><img src="img/research_banner.png" /></div>
+      <div class="extention-icon"><img src="img/research_banner.png" alt="Kosappi Research" /></div>
       <div class="extention-spec-wrapper">
         <div><strong>Built-in Memory:</strong> 256MB</div>
         <div><strong>Virtual Memory:</strong> Off</div>
@@ -231,32 +228,31 @@
       </div>
 
       <div class="extention-menu_wrapper">
-        <nav id="menu">
+        <nav id="menu" aria-labelledby="research-title">
 
-          <dl>
-            <button type="button" class="collapsible"><span><img src="img/research_parent.png"></span>2012</button>
+          <div class="menu-list">
+            <button type="button" class="collapsible" aria-expanded="true"><span><img src="img/research_parent.png" alt=""></span>2012</button>
             <ul class="btncontent">
-              <li><span><img src="img/research_icon.png"></span>
+              <li><span><img src="img/research_icon.png" alt=""></span>
                 <div class="extention-menu">
                   <div><a href="http://db-event.jpn.org/deim2012/proceedings/final-pdf/f5-1.pdf">機械学習を用いた Tweet
                       の多カテゴリ分類</a></div>
                   <div class="non-clickable">小坂 龍一, 青野 雅樹</div>
                 </div>
-                <img class="bar" src="img/good_old_bar.png" id="imageArea8" />
+                <img class="bar" src="img/good_old_bar.png" alt="" id="imageArea8" />
               </li>
             </ul>
-            <button type="button" class="collapsible"><span><img src="img/research_parent.png"></span>2013</button>
+            <button type="button" class="collapsible" aria-expanded="true"><span><img src="img/research_parent.png" alt=""></span>2013</button>
             <ul class="btncontent">
-              <li><span><img src="img/research_icon.png"></span>
+              <li><span><img src="img/research_icon.png" alt=""></span>
                 <div class="extention-menu">
                   <div><a href="http://ci.nii.ac.jp/naid/110009686743/">複数視点画像の局所特徴量を用いた<br>三次元物体の部分検索手法</a></div>
                   <div class="non-clickable">小坂 龍一, 立間 淳司, 青野 雅樹</div>
                 </div>
-                <img class="bar" src="img/good_old_bar.png" id="imageArea9" />
+                <img class="bar" src="img/good_old_bar.png" alt="" id="imageArea9" />
               </li>
             </ul>
-            </dd>
-          </dl>
+          </div>
         </nav>
       </div>
     </div>
