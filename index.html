@@ -5,20 +5,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>kosappi(小坂 龍一)の自己紹介 | KOSAPPI.NET</title>
-  <meta name="description" content="kosappi(小坂 龍一)の自己紹介ページです。現在はバフェットコード株式会社に所属。これまでの職歴、学歴、機械学習や三次元物体検索の論文と、Twitter・GitHub・Wantedly・ブログへのリンクを載せています。">
+  <meta name="description" content="小坂 龍一(kosappi)の自己紹介ページです。バックエンドからフロントエンドまで手がけるWebエンジニアです。Rails、Java、Go、Reactを書きます。代表的な仕事、職歴、学歴、論文を載せています。">
   <link rel="canonical" href="https://www.kosappi.net/">
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="KOSAPPI.NET">
+  <meta property="og:title" content="小坂 龍一(kosappi)">
+  <meta property="og:description" content="バックエンドからフロントエンドまで手がけるWebエンジニアです。Rails、Java、Go、Reactを書きます。">
+  <meta property="og:url" content="https://www.kosappi.net/">
+  <meta property="og:image" content="https://www.kosappi.net/img/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="小坂 龍一のドット絵の顔と自己紹介">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="shortcut icon" href="img/favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Almendra:wght@700&family=Oxanium:wght@700&display=swap">
-  <link rel="stylesheet" href="style.css">
-  <script>
-    // Applies the chosen design before the page is drawn
-    try {
-      if (localStorage.getItem("theme") === "hive") document.documentElement.dataset.theme = "hive";
-    } catch (e) { /* storage is blocked: keep the default */ }
-  </script>
-  <script src="js/game.js" defer></script>
+  <style>
+    body { max-width: 720px; margin: 0 auto; padding: 16px; font-family: sans-serif; line-height: 1.6; overflow-wrap: break-word; }
+    pre { margin: 0; }
+    li { margin-bottom: 8px; }
+  </style>
   <!-- For search engines. Write only what the page shows, and update it together with the page. -->
   <script type="application/ld+json">
   {
@@ -50,7 +54,8 @@
         "name": "小坂 龍一",
         "alternateName": "kosappi",
         "url": "https://www.kosappi.net/",
-        "description": "バフェットコード株式会社に所属。豊橋技術科学大学 工学研究科 情報・知能工学専攻 修了。",
+        "jobTitle": "Webエンジニア",
+        "description": "バックエンドからフロントエンドまで手がけるWebエンジニアです。Rails、Java、Go、Reactを書きます。",
         "image": "https://www.kosappi.net/img/profile-large.png",
         "worksFor": {
           "@type": "Organization",
@@ -70,6 +75,7 @@
           "https://twitter.com/kosappi",
           "https://github.com/kosappi",
           "https://www.wantedly.com/id/kosappi",
+          "https://www.linkedin.com/in/ryuichi-kosaka-61263665/",
           "https://blog.kosappi.net"
         ]
       }
@@ -79,130 +85,91 @@
 </head>
 
 <body>
-  <header class="topbar frame">
-    <h1>Welcome to Kosappi.net</h1>
-    <div class="themes" role="group" aria-label="デザインの切り替え" hidden>
-      <button type="button" data-set-theme="tusk" aria-pressed="true">Tusk</button>
-      <button type="button" data-set-theme="hive" aria-pressed="false">Hive</button>
-    </div>
-    <a href="lite/index.html">軽量ver.はこちら</a>
-  </header>
-
-  <div class="game">
-    <nav class="sidebar frame" aria-label="メニュー">
-      <div class="minimap inset" aria-hidden="true"><i class="works"></i><i class="education"></i><i class="research"></i></div>
-
-      <div class="unit inset">
-        <img src="img/lowbit-profile.png" alt="メガネをかけたkosappiのドット絵" width="15" height="18">
-        <div class="health" aria-hidden="true"><i></i></div>
-        <button type="button" class="hit">Hit Me!</button>
-      </div>
-
-      <div class="commands inset">
-        <h2>Favorites</h2>
-        <ul>
-          <li><button type="button" class="command" data-open="works" aria-controls="works" aria-expanded="true"><i class="art works"></i>Works</button></li>
-          <li><button type="button" class="command" data-open="education" aria-controls="education" aria-expanded="true"><i class="art education"></i>Education</button></li>
-          <li><button type="button" class="command" data-open="research" aria-controls="research" aria-expanded="true"><i class="art research"></i>Research</button></li>
-        </ul>
-        <h2>Devices</h2>
-        <ul>
-          <li><a class="command" href="https://twitter.com/kosappi"><img class="logo" src="img/twitter.png" alt="">Twitter</a></li>
-          <li><a class="command" href="https://github.com/kosappi"><img class="logo" src="img/github.png" alt="">Github</a></li>
-          <li><a class="command" href="https://www.wantedly.com/id/kosappi"><img class="logo" src="img/wantedly.png" alt="">Wantedly</a></li>
-          <li><a class="command" href="https://blog.kosappi.net"><img class="logo" src="img/weblog.png" alt="">Weblog</a></li>
-        </ul>
-      </div>
-    </nav>
-
-    <main class="map">
-      <!-- Shortcuts for the mouse. The same buttons are in the menu for keyboards and screen readers. -->
-      <div class="buildings" aria-hidden="true">
-        <button type="button" class="building works" data-open="works" tabindex="-1"><i class="art works"></i><span>Works</span></button>
-        <button type="button" class="building education" data-open="education" tabindex="-1"><i class="art education"></i><span>Education</span></button>
-        <button type="button" class="building research" data-open="research" tabindex="-1"><i class="art research"></i><span>Research</span></button>
-      </div>
-
-      <div class="panels">
-        <section id="works" class="panel frame" aria-labelledby="works-title" tabindex="-1">
-          <h2 id="works-title">Works</h2>
-          <button type="button" class="close" aria-label="Worksを閉じる" hidden></button>
-          <h3>Current</h3>
-          <ul>
-            <li>
-              <img src="img/buffetcode.png" alt="" width="32" height="32">
-              <div class="name">バフェットコード株式会社</div>
-              <div class="when">2017-01..</div>
-            </li>
-          </ul>
-          <h3>Past</h3>
-          <ul>
-            <li>
-              <img src="img/alpaca.png" alt="" width="32" height="32">
-              <div class="name">AlpacaJapan株式会社</div>
-              <div class="when">2022-02..2025-01</div>
-            </li>
-            <li>
-              <img src="img/misoca.png" alt="" width="32" height="32">
-              <div class="name">株式会社Misoca</div>
-              <div class="when">2017-10..2022-01</div>
-            </li>
-            <li>
-              <img src="img/brandingengineer.png" alt="" width="32" height="32">
-              <div class="name">株式会社Branding Engineer</div>
-              <div class="when">2016-09..2017-09</div>
-            </li>
-            <li>
-              <img src="img/yahoo.png" alt="" width="32" height="32">
-              <div class="name">ヤフー株式会社</div>
-              <div class="when">2014-04..2016-08</div>
-            </li>
-          </ul>
-        </section>
-        <section id="education" class="panel frame" aria-labelledby="education-title" tabindex="-1">
-          <h2 id="education-title">Education</h2>
-          <button type="button" class="close" aria-label="Educationを閉じる" hidden></button>
-          <ul>
-            <li>
-              <img src="img/education_icon.png" alt="" width="32" height="32">
-              <div class="name">豊橋技術科学大学 工学研究科 情報・知能工学専攻<br>Master of Engineering</div>
-              <div class="when">2012-04..2014-03</div>
-            </li>
-            <li>
-              <img src="img/education_icon.png" alt="" width="32" height="32">
-              <div class="name">豊橋技術科学大学 工学部 情報工学課程<br>Bachelor of Engineering</div>
-              <div class="when">2010-04..2012-03</div>
-            </li>
-            <li>
-              <img src="img/education_icon.png" alt="" width="32" height="32">
-              <div class="name">熊本電波工業高等専門学校 情報工学科</div>
-              <div class="when">2005-04..2010-03</div>
-            </li>
-          </ul>
-        </section>
-        <section id="research" class="panel frame" aria-labelledby="research-title" tabindex="-1">
-          <h2 id="research-title">Research</h2>
-          <button type="button" class="close" aria-label="Researchを閉じる" hidden></button>
-          <h3>2012</h3>
-          <ul>
-            <li>
-              <img src="img/research_icon.png" alt="" width="32" height="32">
-              <div class="name"><a href="http://db-event.jpn.org/deim2012/proceedings/final-pdf/f5-1.pdf">機械学習を用いた Tweet の多カテゴリ分類</a></div>
-              <div class="when">小坂 龍一, 青野 雅樹</div>
-            </li>
-          </ul>
-          <h3>2013</h3>
-          <ul>
-            <li>
-              <img src="img/research_icon.png" alt="" width="32" height="32">
-              <div class="name"><a href="http://ci.nii.ac.jp/naid/110009686743/">複数視点画像の局所特徴量を用いた三次元物体の部分検索手法</a></div>
-              <div class="when">小坂 龍一, 立間 淳司, 青野 雅樹</div>
-            </li>
-          </ul>
-        </section>
-      </div>
-    </main>
-  </div>
+<header>
+    <h1>小坂 龍一 (Ryuichi Kosaka)</h1>
+</header>
+<p>バックエンドからフロントエンドまで手がけるWebエンジニアです。Rails、Java、Go、Reactを書きます。<br>何のために作るのかから考えて、作らないものを決め、必要なものを早く届けることを大事にしています。</p>
+<a href="https://blog.kosappi.net">My Weblog</a>
+<h2>Contact</h2>
+<ul>
+    <li><a href="https://twitter.com/kosappi">Twitter</a></li>
+    <li><a href="https://github.com/kosappi">Github</a></li>
+    <li><a href="https://www.wantedly.com/id/kosappi">Wantedly</a></li>
+    <li><a href="https://www.linkedin.com/in/ryuichi-kosaka-61263665/">LinkedIn</a></li>
+</ul>
+<h2>Work</h2>
+<h3>Highlights</h3>
+<ul>
+    <li>
+        <a href="https://www.buffett-code.com/ma-exam">M&amp;A試験の模試サービスの立ち上げ(Rails)</a><br>
+        バフェットコード株式会社<br>
+        <small>短期間で本番リリース。AIエージェントを実装に活用し、機能の取捨選択を担当。受験履歴を支える問題の版管理と、公開後の改善に使う計測を最初から組み込んだ。</small>
+    </li>
+    <li>
+        証券システムの複数通貨対応、FIXクライアントの開発(Go)<br>
+        AlpacaJapan株式会社
+    </li>
+</ul>
+<h3>Current</h3>
+<ul>
+    <li>
+        <pre>2017-01..</pre>
+        バフェットコード株式会社<br>
+        <small>2017年から副業、2025年2月から正社員。Railsでのサービス開発。</small>
+    </li>
+</ul>
+<h3>Past</h3>
+<ul>
+    <li>
+        <pre>2022-02..2025-01</pre>
+        AlpacaJapan株式会社<br>
+        <small>証券システムの開発。Java(Spring Boot)、Go、gRPC、FIX。</small>
+    </li>
+    <li>
+        <pre>2017-10..2022-01</pre>
+        株式会社Misoca<br>
+        <small>RailsでのWebサービス開発。フルリモート勤務。</small>
+    </li>
+    <li>
+        <pre>2016-09..2017-09</pre>
+        株式会社Branding Engineer<br>
+        <small>AWSからCSSまで、Web開発全般。</small>
+    </li>
+    <li>
+        <pre>2014-04..2016-08</pre>
+        ヤフー株式会社<br>
+        <small>ヤフオクのバックエンド開発。</small>
+    </li>
+</ul>
+<h2>Education</h2>
+<ul>
+    <li>
+        <pre>2012-04..2014-03</pre>
+        豊橋技術科学大学 工学研究科 情報・知能工学専攻<br>
+        Master of Engineering
+    </li>
+    <li>
+        <pre>2010-04..2012-03</pre>
+        豊橋技術科学大学 工学部 情報工学課程<br>
+        Bachelor of Engineering
+    </li>
+    <li>
+        <pre>2005-04..2010-03</pre>
+        熊本電波工業高等専門学校 情報工学科
+    </li>
+</ul>
+<h2>Research</h2>
+<ul>
+    <li>
+        <pre>2012</pre>
+        <a href="http://db-event.jpn.org/deim2012/proceedings/final-pdf/f5-1.pdf">機械学習を用いた Tweet の多カテゴリ分類</a><br>
+        <small>小坂 龍一, 青野 雅樹</small>
+    </li>
+    <li>
+        <pre>2013</pre>
+        <a href="http://ci.nii.ac.jp/naid/110009686743/">複数視点画像の局所特徴量を用いた三次元物体の部分検索手法</a><br>
+        <small>小坂 龍一, 立間 淳司, 青野 雅樹</small>
+    </li>
+</ul>
 </body>
-
 </html>
