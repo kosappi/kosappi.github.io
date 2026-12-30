@@ -81,7 +81,7 @@
     });
   });
 
-  showTheme(document.documentElement.dataset.theme || "orc");
+  showTheme(document.documentElement.dataset.theme || "tusk");
   document.querySelector(".themes").hidden = false;
 
   // Hit Me! takes some health, which then comes back

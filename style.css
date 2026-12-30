@@ -5,7 +5,7 @@
     min-width: 0;
 }
 
-/* Orc: the default design */
+/* Tusk: the default design */
 :root {
     --accent: #ffd84a;
     --ink: #f2efe4;
@@ -22,19 +22,19 @@
     --round: 0px;
     --title: 'Almendra', 'Times New Roman', serif;
     --title-size: 30px;
-    --stone: #4c3626 url("img/game/orc/stone.png");
+    --stone: #4c3626 url("img/game/tusk/stone.png");
     --map-color: #16302e;
-    --map: url("img/game/orc/map.png");
-    --minimap: url("img/game/orc/minimap.png");
-    --spikes: url("img/game/orc/spikes.png");
-    --tusk: url("img/game/orc/tusk.png");
-    --works: url("img/game/orc/works.png");
-    --education: url("img/game/orc/education.png");
-    --research: url("img/game/orc/research.png");
+    --map: url("img/game/tusk/map.png");
+    --minimap: url("img/game/tusk/minimap.png");
+    --spikes: url("img/game/tusk/spikes.png");
+    --horn: url("img/game/tusk/horn.png");
+    --works: url("img/game/tusk/works.png");
+    --education: url("img/game/tusk/education.png");
+    --research: url("img/game/tusk/research.png");
 }
 
-/* Zerg */
-:root[data-theme="zerg"] {
+/* Hive */
+:root[data-theme="hive"] {
     --accent: #8dff6a;
     --ink: #f3e9ee;
     --soft: #d0a9bd;
@@ -50,15 +50,15 @@
     --round: 14px;
     --title: 'Oxanium', 'Segoe UI', sans-serif;
     --title-size: 28px;
-    --stone: #4a2840 url("img/game/zerg/stone.png");
+    --stone: #4a2840 url("img/game/hive/stone.png");
     --map-color: #46120e;
-    --map: url("img/game/zerg/map.png");
-    --minimap: url("img/game/zerg/minimap.png");
-    --spikes: url("img/game/zerg/spikes.png");
-    --tusk: url("img/game/zerg/tusk.png");
-    --works: url("img/game/zerg/works.png");
-    --education: url("img/game/zerg/education.png");
-    --research: url("img/game/zerg/research.png");
+    --map: url("img/game/hive/map.png");
+    --minimap: url("img/game/hive/minimap.png");
+    --spikes: url("img/game/hive/spikes.png");
+    --horn: url("img/game/hive/horn.png");
+    --works: url("img/game/hive/works.png");
+    --education: url("img/game/hive/education.png");
+    --research: url("img/game/hive/research.png");
 }
 
 html {
@@ -427,7 +427,7 @@ button {
     width: 52px;
     height: 48px;
     margin: -8px 6px;
-    background: var(--tusk) 0 0 / 100% 100%;
+    background: var(--horn) 0 0 / 100% 100%;
     image-rendering: pixelated;
     vertical-align: middle;
     content: "";
@@ -510,23 +510,23 @@ button {
     transform: rotate(-45deg);
 }
 
-/* Zerg units are picked with a ring, and their health comes in cells */
-[data-theme="zerg"] .building.selected::before {
+/* Hive units are picked with a ring, and their health comes in cells */
+[data-theme="hive"] .building.selected::before {
     inset: 40% 4px 12px;
     border-width: 3px;
     border-radius: 50%;
 }
 
-[data-theme="zerg"] .building .art {
+[data-theme="hive"] .building .art {
     position: relative;
 }
 
-[data-theme="zerg"] .health i {
+[data-theme="hive"] .health i {
     -webkit-mask: repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 10px);
     mask: repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 10px);
 }
 
-[data-theme="zerg"] .panel::before {
+[data-theme="hive"] .panel::before {
     right: 14px;
     left: 14px;
 }
@@ -574,7 +574,7 @@ button {
         font-size: 21px;
     }
 
-    [data-theme="zerg"] .topbar h1 {
+    [data-theme="hive"] .topbar h1 {
         font-size: 18px;
     }
 
