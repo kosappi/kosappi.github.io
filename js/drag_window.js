@@ -10,19 +10,25 @@ $(function () {
 
 // open window //
 
+function openWindow(selector) {
+  var win = $(selector).removeClass("close_window")[0];
+  // On small screens the window opens below the main one, so bring it into view
+  win.scrollIntoView({ block: "nearest" });
+}
+
 $(function () {
   $(".works-open").click(function () {
-    $(".works-window").removeClass("close_window");
+    openWindow(".works-window");
   });
 });
 $(function () {
   $(".education-open").click(function () {
-    $(".education-window").removeClass("close_window");
+    openWindow(".education-window");
   });
 });
 $(function () {
   $(".research-open").click(function () {
-    $(".research-window").removeClass("close_window");
+    openWindow(".research-window");
   });
 });
 
