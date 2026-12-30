@@ -33,7 +33,14 @@ body {
     font-family: 'ChicagoFLF', 'Times New Roman', 'Georgia', serif;
     font-size: 12px;
     font-weight: normal;
-    overflow: hidden;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+/* Scroll vertically when the windows do not fit the screen height */
+html {
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
 button {
@@ -333,13 +340,13 @@ a {
 
 .education-window {
     position: absolute;
-    left: 479px;
+    left: min(479px, calc(100vw - 760px));
     top: 209px;
 }
 
 .research-window {
     position: absolute;
-    left: 99.5px;
+    left: min(99.5px, calc(100vw - 760px));
     top: 90px;
 }
 
@@ -426,4 +433,87 @@ a {
     display: inline-block;
     margin: 5px 5px 5px 10px;
     font-size: medium;
+}
+
+/* Small screens: windows cannot be dragged by touch, so stack them vertically */
+@media (max-width: 820px), (max-width: 1024px) and (pointer: coarse) {
+    body {
+        padding: 0 8px;
+    }
+
+    .lite-link {
+        margin: 0;
+        padding: 12px 4px;
+    }
+
+    /* !important overrides the inline position set by jQuery UI draggable */
+    .content {
+        position: relative !important;
+        top: 0 !important;
+        right: auto !important;
+        left: 0 !important;
+        width: auto !important;
+        height: auto !important;
+        max-width: 740px;
+        margin: 0 auto 16px;
+        font-size: 14px;
+    }
+
+    .content .menu_wrapper,
+    .content .extention-menu_wrapper,
+    .collapsible {
+        font-size: 14px;
+    }
+
+    .collapsible,
+    .content ul li {
+        height: auto;
+        min-height: 44px;
+    }
+
+    .btncontent a,
+    .btncontent .works-open,
+    .btncontent .education-open,
+    .btncontent .research-open {
+        flex: 1;
+        padding: 12px 0;
+    }
+
+    .extention-menu a {
+        display: block;
+    }
+}
+
+@media (max-width: 600px) {
+    .content .inner {
+        flex-direction: column;
+    }
+
+    .content .menu_wrapper,
+    .content .icon {
+        width: auto;
+        margin: 0 8px 8px;
+    }
+
+    .content .extention-icon {
+        width: auto;
+        margin-right: 0;
+    }
+
+    .content ul li {
+        padding-left: 1em;
+    }
+
+    .extention-menu {
+        flex: 1;
+        flex-direction: column;
+        align-items: flex-start;
+        width: auto;
+        min-width: 0;
+        padding: 6px 0;
+    }
+
+    .bar {
+        width: 25%;
+    }
 }

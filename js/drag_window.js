@@ -20,7 +20,9 @@ function bringToFront($window) {
 function openWindow($window) {
   $window.removeClass("close_window");
   bringToFront($window);
-  $window.trigger("focus");
+  $window[0].focus({ preventScroll: true });
+  // On small screens the window opens below the main one, so bring it into view
+  $window[0].scrollIntoView({ block: "nearest" });
 }
 
 // close window //
