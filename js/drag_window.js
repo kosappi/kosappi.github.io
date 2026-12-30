@@ -8,43 +8,55 @@ $(function () {
   $(".nxtwdw").draggable();
 });
 
+var topZIndex = 2;
+
+function bringToFront($window) {
+  topZIndex += 1;
+  $window.css("z-index", topZIndex);
+}
+
 // open window //
 
-$(function () {
-  $(".works-open").click(function () {
-    $(".works-window").removeClass("close_window");
-  });
-});
-$(function () {
-  $(".education-open").click(function () {
-    $(".education-window").removeClass("close_window");
-  });
-});
-$(function () {
-  $(".research-open").click(function () {
-    $(".research-window").removeClass("close_window");
-  });
-});
+function openWindow($window) {
+  $window.removeClass("close_window");
+  bringToFront($window);
+  $window.trigger("focus");
+}
 
 // close window //
 
+function closeWindow($window, $opener) {
+  $window.addClass("close_window");
+  // Return focus to the menu item, or to the page link if the menu is closed too
+  ($opener.is(":visible") ? $opener : $(".lite-link")).trigger("focus");
+}
+
 $(function () {
   $(".close-active-1").click(function () {
-    $(".main-window").toggleClass("close_window");
+    closeWindow($(".main-window"), $());
   });
-});
-$(function () {
-  $(".close-active-2").click(function () {
-    $(".works-window").toggleClass("close_window");
+
+  $.each({ works: 2, education: 3, research: 4 }, function (name, number) {
+    var $window = $("." + name + "-window");
+    var $opener = $("." + name + "-open");
+
+    $opener.click(function () {
+      openWindow($window);
+    });
+    $(".close-active-" + number).click(function () {
+      closeWindow($window, $opener);
+    });
+    $window.on("keydown", function (event) {
+      if (event.key === "Escape") {
+        closeWindow($window, $opener);
+      }
+    });
   });
-});
-$(function () {
-  $(".close-active-3").click(function () {
-    $(".education-window").toggleClass("close_window");
-  });
-});
-$(function () {
-  $(".close-active-4").click(function () {
-    $(".research-window").toggleClass("close_window");
+
+  // Keep the keyboard focus from being hidden behind another window
+  $(".content").on("focusin", function (event) {
+    if (event.target.matches(":focus-visible")) {
+      bringToFront($(this));
+    }
   });
 });
